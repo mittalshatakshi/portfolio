@@ -3,6 +3,13 @@
  * Edit this file (and public/resume.pdf) to update the site — nothing else.
  */
 
+export interface TerminalEntry {
+  cmd: string;
+  output: string;
+  /** Render the output with a green status dot. */
+  status?: boolean;
+}
+
 export interface Profile {
   name: string;
   firstName: string;
@@ -19,6 +26,12 @@ export interface Profile {
   siteUrl: string;
   /** Path (inside public/) served by the "Download Resume" button. */
   resumePath: string;
+  /** Fake session shown in the hero terminal window (decorative). */
+  terminal: {
+    user: string;
+    host: string;
+    entries: TerminalEntry[];
+  };
   seo: {
     title: string;
     description: string;
@@ -77,6 +90,29 @@ export const resume: Resume = {
     github: "https://github.com/mittalshatakshi",
     siteUrl: "https://shatakshimittal.com",
     resumePath: "/resume.pdf",
+    terminal: {
+      user: "shatakshi",
+      host: "prod",
+      entries: [
+        {
+          cmd: "whoami",
+          output: "shatakshi mittal — senior devops & site reliability engineer",
+        },
+        {
+          cmd: "uptime",
+          output: "7+ years supporting business-critical, high-traffic platforms",
+        },
+        {
+          cmd: "ls ~/toolbox",
+          output: "jenkins terraform ansible awx aws docker instana kibana grafana",
+        },
+        {
+          cmd: "tail -1 status.log",
+          output: "[ok] checkout services — all systems operational",
+          status: true,
+        },
+      ],
+    },
     seo: {
       title: "Shatakshi Mittal | Senior DevOps & SRE",
       description:
