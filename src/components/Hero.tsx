@@ -1,4 +1,5 @@
 import LinkButton from "@/components/LinkButton";
+import Pipeline from "@/components/Pipeline";
 import Terminal from "@/components/Terminal";
 import {
   IconDownload,
@@ -13,6 +14,10 @@ export default function Hero() {
 
   return (
     <section id="top" aria-label="Introduction" className="relative">
+      <div
+        aria-hidden="true"
+        className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[30rem] opacity-60"
+      />
       <div
         aria-hidden="true"
         className="hero-glow pointer-events-none absolute inset-x-0 top-0 h-[26rem]"
@@ -58,6 +63,10 @@ export default function Hero() {
           </div>
 
           <Terminal />
+        </div>
+
+        <div className="mt-12 lg:mt-16">
+          <Pipeline />
         </div>
       </div>
     </section>

@@ -47,6 +47,11 @@ export interface Role {
   bullets: string[];
 }
 
+export interface Stat {
+  value: string;
+  label: string;
+}
+
 export interface SkillGroup {
   label: string;
   skills: string[];
@@ -67,6 +72,8 @@ export interface EducationItem {
 
 export interface Resume {
   profile: Profile;
+  /** Headline numbers shown as stat tiles in the About section. */
+  stats: Stat[];
   experience: Role[];
   skills: SkillGroup[];
   projects: Project[];
@@ -119,6 +126,13 @@ export const resume: Resume = {
         "Senior DevOps & Site Reliability Engineer with 7+ years supporting business-critical, high-traffic e-commerce platforms. CI/CD automation, infrastructure as code, AWS, observability and incident response.",
     },
   },
+
+  stats: [
+    { value: "7+", label: "years in DevOps & SRE" },
+    { value: "100+", label: "customers on the CI/CD platform" },
+    { value: "3×", label: "recognitions for technical contribution" },
+    { value: "AWS", label: "cloud expertise" },
+  ],
 
   experience: [
     {

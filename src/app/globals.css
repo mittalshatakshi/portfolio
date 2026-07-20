@@ -101,6 +101,13 @@ body {
   transform: translateY(0);
 }
 
+.dot-grid {
+  background-image: radial-gradient(circle, var(--edge) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
 .hero-glow {
   background: radial-gradient(
     40rem circle at 50% -4rem,
